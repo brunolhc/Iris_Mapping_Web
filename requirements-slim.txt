@@ -7,3 +7,4 @@ numpy>=1.26
 Pillow>=10.1
 absl-py
 flatbuffers
+certifi   # declared by newer MediaPipe releases

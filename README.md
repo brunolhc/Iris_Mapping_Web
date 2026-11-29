@@ -70,7 +70,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-`requirements.txt` installs everything MediaPipe asks for, including OpenCV and matplotlib. For a minimal local install, run `pip install --no-deps mediapipe` followed by `pip install -r requirements-slim.txt` instead (this is what the Dockerfile does).
+`requirements.txt` installs everything MediaPipe asks for, including OpenCV and matplotlib. For a minimal local install, run `pip install --no-deps mediapipe==0.10.33` followed by `pip install -r requirements-slim.txt` instead (this is what the Dockerfile does).
 
 Open <http://127.0.0.1:5000>. On first start the app downloads the MediaPipe model (`face_landmarker.task`, about 4 MB) into `models/`; this needs an internet connection once. You can also fetch it ahead of time with `python download_model.py`.
 

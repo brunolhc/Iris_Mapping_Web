@@ -27,12 +27,12 @@ from typing import List
 import numpy as np
 
 
-def _stub_unused_modules(*names):
+def _stub_unused_modules(*packages):
     """Let ``import mediapipe`` work without OpenCV and matplotlib installed.
 
     MediaPipe imports ``cv2`` and ``matplotlib.pyplot`` at start-up, but only
     inside ``vision/drawing_utils.py`` (helpers to draw landmarks), which this
-    project never uses. Skipping those two packages saves ~150 MB. A module is
+    project never uses. Skipping those two packages saves ~150 MB. A package is
     only stubbed if it is NOT installed, so nothing changes where it is present.
     """
     class _Dummy:
@@ -42,18 +42,26 @@ def _stub_unused_modules(*names):
         def __call__(self, *args, **kwargs):
             return _Dummy()
 
-    for name in names:
+    def make_stub(name):
+        module = types.ModuleType(name)
+        module.__path__ = []   # looks like an (empty) package: submodules must be registered below
+        module.__getattr__ = lambda attr: (_ for _ in ()).throw(AttributeError(attr)) \
+            if attr.startswith("__") else _Dummy()
+        return module
+
+    for package, submodules in packages:
         try:
-            installed = importlib.util.find_spec(name) is not None
+            installed = importlib.util.find_spec(package) is not None   # top-level name only
         except (ImportError, ValueError):
             installed = False
-        if not installed:
-            module = types.ModuleType(name)
-            module.__getattr__ = lambda attr: _Dummy()
-            sys.modules[name] = module
+        if installed:
+            continue
+        sys.modules[package] = make_stub(package)
+        for submodule in submodules:
+            sys.modules[f"{package}.{submodule}"] = make_stub(f"{package}.{submodule}")
 
 
-_stub_unused_modules("cv2", "matplotlib", "matplotlib.pyplot")
+_stub_unused_modules(("cv2", ()), ("matplotlib", ("pyplot",)))
 
 import mediapipe as mp  # noqa: E402
 from mediapipe.tasks import python as mp_python  # noqa: E402

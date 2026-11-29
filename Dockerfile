@@ -15,9 +15,10 @@ WORKDIR /app
 
 # MediaPipe is installed without its dependencies on purpose: it declares
 # OpenCV, matplotlib and sounddevice, but the code path this app uses only needs
-# NumPy (see _stub_unused_modules in facemesh.py). That keeps the installed packages at roughly 130 MB instead of 500+ MB.
+# NumPy (see _stub_unused_modules in facemesh.py). The version is pinned to the one
+# this was tested with. That keeps the installed packages at roughly 130 MB instead of 500+ MB.
 COPY requirements-slim.txt .
-RUN pip install --no-deps "mediapipe>=0.10.30,<0.11" \
+RUN pip install --no-deps "mediapipe==0.10.33" \
  && pip install -r requirements-slim.txt \
  && find /usr/local/lib/python3.12/site-packages/mediapipe /usr/local/lib/python3.12/site-packages/numpy \
       -type d \( -name tests -o -name test \) -prune -exec rm -rf {} +

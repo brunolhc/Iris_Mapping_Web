@@ -2,6 +2,6 @@
 # because it declares them as dependencies; this app does not need either.)
 Flask>=3.0,<4
 gunicorn>=22.0
-mediapipe>=0.10.30,<0.11
+mediapipe==0.10.33   # the version the app was tested with
 numpy>=1.26
 Pillow>=10.1
