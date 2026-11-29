@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Result{% endblock %} - Iris Mapping</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+  <style>
+    html, body, * { box-sizing: border-box; font-size: 16px; }
+    html, body { height: 100%; text-align: center; }
+    body { padding: 2rem; background: #f8f8f8; font-family: "Roboto", Arial, sans-serif; }
+    h2 { font-size: 32px; line-height: 1; color: #454cad; margin-bottom: 4px; }
+    p { font-size: 18px; color: #000000; }
+    div { display: block; width: 100%; border: 1px solid #fff; }
+    .wrapper { margin-top: 12px; display: flex; flex-wrap: wrap; padding: 32px 16px; }
+    .wrapper > div { width: calc(50% - 32px); margin: 0 16px; }
+    .image-container img { max-width: 70%; height: auto; }
+    .back { display: inline-block; width: auto; margin-bottom: 1rem; color: #454cad; border: 0; }
+    @media (max-width: 700px) {
+      .wrapper > div { width: 100%; margin: 0 0 24px; }
+      .image-container img { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="{{ url_for('index') }}">&larr; Try another image</a>
+  {% block content %}{% endblock %}
+</body>
+</html>

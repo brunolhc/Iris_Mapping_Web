@@ -1,0 +1,18 @@
+{% extends "base_result.html" %}
+{% block title %}Cut Face{% endblock %}
+{% block content %}
+<div class="wrapper">
+  <div>
+    <h2>Face and Eyes Location</h2>
+    <div class="image-container">
+      <img src="{{ annotated_img }}" alt="Photo with the face and eyes boxed">
+    </div>
+  </div>
+  <div>
+    <h2>Face Only</h2>
+    <div class="image-container">
+      <img src="{{ face_img }}" alt="Cropped face">
+    </div>
+  </div>
+</div>
+{% endblock %}

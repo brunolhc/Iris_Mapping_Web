@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Iris Mapping</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename = 'style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+<h2>Upload an image with a visible face.</h2>
+<p class="lead">Use a sharp, well-lit, frontal photo with the whole head in view and both eyes open, so that at least the lower half of each iris is visible. An example is shown below.</p>
+<img src="static/images/example.jpg" alt="Example of a suitable photo" style="width:20%">
+<p class="lead">Processing usually takes a few seconds. Very large images are downscaled automatically (longest side up to 1600 px, files up to 10 MB).</p>
+
+<!-- Upload -->
+<form class="uploader" method="POST" action="/requests" enctype="multipart/form-data"
+      onsubmit="document.getElementById('status').style.display='block'">
+<div class="form-group file-area">
+  <input type="file" name="image" id="images" required="required" accept="image/*">
+  <div class="file-dummy">
+    <div class="success">Image selected. Select or drag here to change</div>
+    <div class="success"><i class="fa fa-upload" style="font-size:48px;color:rgb(131, 131, 131)"></i></div>
+
+    <div class="default">Select an image or drag here</div>
+    <div class="default"><i class="fa fa-upload" style="font-size:48px;color:rgb(131, 131, 131)"></i></div>
+  </div>
+</div>
+  <div style="text-align: center">
+    <input type="submit" value="Iris Color Mapping" name="iris_map">
+    <input type="submit" value="Facial Contour" name="facial_contours">
+    <input type="submit" value="Cut Face" name="cut_face">
+    <input type="submit" value="Cut Eyes" name="cut_eyes">
+  </div>
+  <p id="status" class="lead" style="display:none">Processing&hellip; if the site has been idle, the first request can take up to a minute while the server wakes up.</p>
+</form>
+
+<p class="lead">*All modules locate the face and irises with Google's MediaPipe Face Mesh (Face Landmarker) model.
+  Results still depend on image quality: lighting, shadows, reflections, glasses, heavy make-up or
+  partially closed eyes can make the colour analysis inaccurate.</p>
+<p class="lead">Your image is processed in memory to produce the result and is not stored on the server.</p>
+
+</body>
+</html>

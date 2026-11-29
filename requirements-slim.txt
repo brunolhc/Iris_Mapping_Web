@@ -1,0 +1,9 @@
+# Minimal runtime set used by the Dockerfile. MediaPipe itself is installed with
+# `pip install --no-deps` there, so its unused dependencies (OpenCV, matplotlib,
+# sounddevice and their own dependencies) never end up in the image.
+Flask>=3.0,<4
+gunicorn>=22.0
+numpy>=1.26
+Pillow>=10.1
+absl-py
+flatbuffers

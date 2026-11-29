@@ -1,0 +1,7 @@
+# Full set, for running locally. (MediaPipe also installs OpenCV and matplotlib
+# because it declares them as dependencies; this app does not need either.)
+Flask>=3.0,<4
+gunicorn>=22.0
+mediapipe>=0.10.30,<0.11
+numpy>=1.26
+Pillow>=10.1

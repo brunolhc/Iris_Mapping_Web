@@ -1,0 +1,32 @@
+{% extends "base_result.html" %}
+{% block title %}Iris Color Mapping{% endblock %}
+{% block content %}
+<div>
+  <h2>Eye Composition</h2>
+  {% for string in result %}
+    <p>{{ string }}</p>
+  {% endfor %}
+</div>
+
+<div class="wrapper">
+  <div>
+    <h2>Iris Lower Half</h2>
+    <div class="image-container">
+      <img src="{{ iris_img }}" alt="Lower half of the iris">
+    </div>
+  </div>
+  <div>
+    <h2>Color Map</h2>
+    <div class="image-container">
+      <img src="{{ map_img }}" alt="Iris colour map">
+    </div>
+  </div>
+</div>
+
+<div>
+  <h2>Result</h2>
+  <div class="image-container">
+    <img src="{{ annotated_img }}" alt="Iris location and classification">
+  </div>
+</div>
+{% endblock %}

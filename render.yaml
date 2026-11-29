@@ -1,0 +1,9 @@
+# Render Blueprint: deploys this repo as a free Docker web service.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: iris-mapping
+    runtime: docker
+    plan: free              # 0.1 CPU / 512 MB RAM; sleeps after 15 min without traffic
+    region: virginia        # closest US region to Brazil; cannot be changed later
+    healthCheckPath: /healthz

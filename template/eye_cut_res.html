@@ -1,0 +1,25 @@
+{% extends "base_result.html" %}
+{% block title %}Cut Eyes{% endblock %}
+{% block content %}
+<div class="wrapper">
+  <div>
+    <h2>Eye 1</h2>
+    <div class="image-container">
+      <img src="{{ eye1_img }}" alt="Left eye in the image">
+    </div>
+  </div>
+  <div>
+    <h2>Eye 2</h2>
+    <div class="image-container">
+      <img src="{{ eye2_img }}" alt="Right eye in the image">
+    </div>
+  </div>
+</div>
+
+<div>
+  <h2>Face and Eyes Location</h2>
+  <div class="image-container">
+    <img src="{{ annotated_img }}" alt="Photo with the face and eyes boxed">
+  </div>
+</div>
+{% endblock %}
